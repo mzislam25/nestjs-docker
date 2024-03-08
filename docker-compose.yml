@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  api:
+    container_name: "test_nest-api"
+    image: "test_nest-api:${NODE_ENV}"
+    restart: always
+    depends_on:
+    environment:
+      - NODE_ENV:${NODE_ENV}
+    build:
+      dockerfile: Dockerfile
+      context: .
+      # Only will build development stage from our dockerfile
+      target: ${NODE_ENV}
+    volumes:
+      - .:/usr/src/app
+    env_file:
+    - .env
+    # Run a command against the development stage of the image
+    command: npm run start:${NODE_ENV}
+    ports:
+      - 3000:3000
+
+networks:
+  test_nest:
